@@ -1,0 +1,11 @@
+<ng-container *ngIf="isAuthenticated">
+  <app-header></app-header>
+  <app-breadcrumb></app-breadcrumb>
+  <div class="container">
+    <router-outlet></router-outlet>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="!isAuthenticated">
+  <router-outlet></router-outlet>
+</ng-container>

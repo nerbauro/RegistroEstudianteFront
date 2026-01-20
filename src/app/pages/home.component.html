@@ -1,0 +1,15 @@
+<div class="home-container">
+  <p class="subtitle">Selecciona una opción para continuar:</p>
+  <div class="menu-grid" *ngIf="modules.length > 0; else noModules">
+    <div class="menu-item" *ngFor="let module of modules">
+      <h3>{{ module.title }}</h3>
+      <p>{{ module.desc }}</p>
+      <a [routerLink]="module.route" class="btn">Acceder</a>
+    </div>
+  </div>
+  <ng-template #noModules>
+    <div class="no-modules">
+      <p>No tienes acceso a ningún módulo. Contacta al administrador.</p>
+    </div>
+  </ng-template>
+</div>

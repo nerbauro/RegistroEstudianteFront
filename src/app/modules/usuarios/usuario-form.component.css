@@ -1,0 +1,56 @@
+.usuario-form-container {
+  max-width: 500px;
+  margin: 2em auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #0001;
+  padding: 2em;
+}
+.usuario-form-container h2 {
+  margin-bottom: 1.5em;
+}
+.usuario-form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+}
+.usuario-form-container label {
+  font-weight: 500;
+  margin-bottom: 0.3em;
+}
+.usuario-form-container input, .usuario-form-container select {
+  padding: 0.5em;
+  border: 1px solid #bdbdbd;
+  border-radius: 4px;
+  font-size: 1em;
+}
+.usuario-form-container button {
+  background: #1976d2;
+  color: #fff;
+  padding: 0.7em 0;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.1em;
+  font-weight: 500;
+  margin-top: 1em;
+  cursor: pointer;
+  box-shadow: 0 1px 4px #0002;
+  transition: background 0.2s;
+}
+.usuario-form-container button:disabled {
+  background: #90caf9;
+  cursor: not-allowed;
+}
+.toast {
+  background: #e53935;
+  color: #fff;
+  padding: 0.7em 1.2em;
+  border-radius: 4px;
+  margin-bottom: 1em;
+  text-align: center;
+  font-weight: 500;
+  box-shadow: 0 1px 4px #0002;
+}
+.toast.success {
+  background: #43a047;
+}

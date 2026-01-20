@@ -1,0 +1,37 @@
+<div class="usuario-form-container">
+  <h2>{{ editing ? 'Editar Usuario' : 'Crear Usuario' }}</h2>
+  <form (ngSubmit)="guardar()" autocomplete="off">
+    <div *ngIf="error" class="toast">
+      {{ error }}
+      <div *ngIf="error !== 'Todos los campos son obligatorios' && error !== 'No se pudo cargar el usuario'">
+        <small>Verifica que todos los campos estén completos y que el correo y código no estén repetidos.</small>
+      </div>
+    </div>
+    <div *ngIf="success" class="toast success">{{ success }}</div>
+    <div>
+      <label for="codigo">Código</label>
+      <input id="codigo" [(ngModel)]="model.codigo" name="codigo" required maxlength="20" />
+    </div>
+    <div>
+      <label for="nombre">Nombre</label>
+      <input id="nombre" [(ngModel)]="model.nombre" name="nombre" required maxlength="100" />
+    </div>
+    <div>
+      <label for="clave">Contraseña</label>
+      <input id="clave" [(ngModel)]="model.clave" name="clave" type="password" required minlength="4" maxlength="50" />
+    </div>
+    <div>
+      <label for="email">Email</label>
+      <input id="email" [(ngModel)]="model.email" name="email" type="email" required maxlength="100" />
+    </div>
+    <div>
+      <label for="rolId">Rol</label>
+      <select id="rolId" [(ngModel)]="model.rolId" name="rolId" required>
+        <option value="" disabled selected>Seleccione un rol</option>
+        <option *ngFor="let rol of roles" [value]="rol.id">{{ rol.nombre }}</option>
+      </select>
+    </div>
+    <!-- Campo Activo eliminado, no es necesario para crear -->
+    <button type="submit" [disabled]="loading">{{ loading ? 'Guardando...' : 'Guardar' }}</button>
+  </form>
+</div>

@@ -1,0 +1,36 @@
+body.no-header-breadcrumb app-header,
+body.no-header-breadcrumb app-breadcrumb {
+  display: none !important;
+}
+:host {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.top-navbar {
+  background-color: #333;
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-brand {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  padding: 8px 12px;
+  transition: background-color 0.3s ease;
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}

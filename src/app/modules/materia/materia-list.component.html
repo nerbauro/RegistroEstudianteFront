@@ -1,0 +1,28 @@
+<div style="max-width: 900px; margin: 2em auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #0001; padding: 2em;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em;">
+    <h2 style="margin: 0;">Materias</h2>
+    <a routerLink="/materia/crear" style="background: #1976d2; color: #fff; padding: 0.5em 1.2em; border-radius: 4px; text-decoration: none; font-weight: 500; box-shadow: 0 1px 4px #0002; transition: background 0.2s;">+ Crear materia</a>
+  </div>
+  <table *ngIf="materias.length > 0" style="width: 100%; border-collapse: collapse; background: #fafbfc;">
+    <thead>
+      <tr style="background: #1976d2; color: #fff;">
+        <th style="padding: 0.7em;">Código</th>
+        <th style="padding: 0.7em;">Nombre</th>
+        <th style="padding: 0.7em;">Créditos</th>
+        <th style="padding: 0.7em;">Acciones</th>
+
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let materia of materias" style="border-bottom: 1px solid #e0e0e0;">
+        <td style="padding: 0.6em;">{{ materia.codigo}}</td>
+        <td style="padding: 0.6em;">{{ materia.descripcion }}</td>
+        <td style="padding: 0.6em;">{{ materia.creditos }}</td>
+        <td style="padding: 0.6em; text-align: center;">
+          <a [routerLink]="['/materia/editar', materia.id]" style="background: #ffa000; color: #fff; padding: 0.3em 1em; border-radius: 4px; text-decoration: none; font-size: 0.95em; margin-right: 0.5em; box-shadow: 0 1px 4px #0001; transition: background 0.2s;">Editar</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="materias.length === 0" style="margin-top: 1em; text-align: center; color: #888;">No hay otros materias registrados.</div>
+</div>

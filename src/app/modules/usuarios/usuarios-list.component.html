@@ -1,0 +1,35 @@
+<div style="max-width: 900px; margin: 2em auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #0001; padding: 2em;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em;">
+    <h2 style="margin: 0;">Usuarios</h2>
+    <a routerLink="/usuarios/crear" style="background: #1976d2; color: #fff; padding: 0.5em 1.2em; border-radius: 4px; text-decoration: none; font-weight: 500; box-shadow: 0 1px 4px #0002; transition: background 0.2s;">+ Crear usuario</a>
+  </div>
+  <table *ngIf="usuarios.length > 0" style="width: 100%; border-collapse: collapse; background: #fafbfc;">
+    <thead>
+      <tr style="background: #1976d2; color: #fff;">
+        <th style="padding: 0.7em;">Código</th>
+        <th style="padding: 0.7em;">Nombre</th>
+        <th style="padding: 0.7em;">Email</th>
+        <th style="padding: 0.7em;">Rol</th>
+        <th style="padding: 0.7em;">Activo</th>
+        <th style="padding: 0.7em;">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let usuario of usuarios" style="border-bottom: 1px solid #e0e0e0;">
+        <td style="padding: 0.6em;">{{ usuario.codigo}}</td>
+        <td style="padding: 0.6em;">{{ usuario.nombre }}</td>
+        <td style="padding: 0.6em;">{{ usuario.email }}</td>
+        <td style="padding: 0.6em;">{{ usuario.nombreRol }}</td>
+        <td style="padding: 0.6em; text-align: center;">
+          <span [ngStyle]="{color: (usuario.activo !== undefined ? usuario.activo : usuario.Activo) ? 'green' : 'red', fontWeight: 'bold'}">
+            {{ (usuario.activo !== undefined ? usuario.activo : usuario.Activo) ? 'Sí' : 'No' }}
+          </span>
+        </td>
+        <td style="padding: 0.6em; text-align: center;">
+          <a [routerLink]="['/usuarios/editar', usuario.id || usuario.Id]" style="background: #ffa000; color: #fff; padding: 0.3em 1em; border-radius: 4px; text-decoration: none; font-size: 0.95em; margin-right: 0.5em; box-shadow: 0 1px 4px #0001; transition: background 0.2s;">Editar</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="usuarios.length === 0" style="margin-top: 1em; text-align: center; color: #888;">No hay otros usuarios registrados.</div>
+</div>

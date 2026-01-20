@@ -1,0 +1,24 @@
+<div class="usuario-form-container auto-registro">
+  <h2>Auto-Registro</h2>
+  <form (ngSubmit)="registrar()" autocomplete="off">
+    <div *ngIf="error" class="toast">{{ error }}</div>
+    <div *ngIf="success" class="toast success">{{ success }}</div>
+    <div>
+      <label for="codigo">Código</label>
+      <input id="codigo" [(ngModel)]="model.codigo" name="codigo" required maxlength="20" />
+    </div>
+    <div>
+      <label for="nombre">Nombre</label>
+      <input id="nombre" [(ngModel)]="model.nombre" name="nombre" required maxlength="100" />
+    </div>
+    <div>
+      <label for="clave">Contraseña</label>
+      <input id="clave" [(ngModel)]="model.clave" name="clave" type="password" required minlength="4" maxlength="50" />
+    </div>
+    <div>
+      <label for="email">Email</label>
+      <input id="email" [(ngModel)]="model.email" name="email" type="email" required maxlength="100" />
+    </div>
+    <button type="submit" [disabled]="loading">{{ loading ? 'Registrando...' : 'Registrarse' }}</button>
+  </form>
+</div>

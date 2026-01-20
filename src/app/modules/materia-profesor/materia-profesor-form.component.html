@@ -1,0 +1,14 @@
+<div>
+  <h2>Asignar Profesor a Materia</h2>
+  <form (ngSubmit)="guardar()">
+    <div>
+      <label>Id Materia</label>
+      <input type="number" [(ngModel)]="model.idMateria" name="idMateria" />
+    </div>
+    <div>
+      <label>Id Profesor</label>
+      <input type="number" [(ngModel)]="model.idProfesor" name="idProfesor" />
+    </div>
+    <button type="submit">Guardar</button>
+  </form>
+</div>

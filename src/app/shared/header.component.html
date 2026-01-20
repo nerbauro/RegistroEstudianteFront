@@ -1,0 +1,10 @@
+<div class="header">
+  <div class="header-left">
+    <span class="brand">Sistema de Registro Estudiantil</span>
+    <ng-content></ng-content>
+  </div>
+  <div class="header-right">
+    <span *ngIf="userName" class="user">Bienvenido, {{ userName }}!</span>
+    <button class="logout-btn" (click)="logout()">Cerrar Sesión</button>
+  </div>
+</div>

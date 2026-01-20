@@ -1,0 +1,37 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f7f7f7;
+  padding: 18px 32px 18px 32px;
+  border-bottom: 2px solid #ddd;
+  border-radius: 8px 8px 0 0;
+}
+.header-left .brand {
+  font-size: 1.3em;
+  font-weight: bold;
+  color: #333;
+  margin-right: 2em;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+}
+.user {
+  font-weight: 500;
+  color: #1976d2;
+}
+.logout-btn {
+  padding: 8px 18px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background-color 0.3s ease;
+}
+.logout-btn:hover {
+  background-color: #c82333;
+}

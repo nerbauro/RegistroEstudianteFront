@@ -1,0 +1,18 @@
+<div>
+  <h2>{{ editing ? 'Editar' : 'Crear' }} Materia</h2>
+  <form (ngSubmit)="guardar()">
+    <div>
+      <label>Código</label>
+      <input [(ngModel)]="model.codigo" name="codigo" [readonly]="editing" />
+    </div>
+    <div>
+      <label>Descripción</label>
+      <input [(ngModel)]="model.descripcion" name="descripcion" />
+    </div>
+    <div>
+      <label>Créditos</label>
+      <input type="number" [(ngModel)]="model.creditos" name="creditos" />
+    </div>
+    <button type="submit">Guardar</button>
+  </form>
+</div>
